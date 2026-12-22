@@ -10,7 +10,7 @@ A full-stack website for a private chef. Visitors can browse his recipes, read a
 
 **For visitors**
 - Responsive design for phone, tablet and desktop
-- Chef's story in a tabbed timeline, plus a services section
+- Chef's journey as an animated, scroll-driven photo timeline with a lightbox, plus a services section
 - Recipe gallery: pick a dish to see its photo, prep time, difficulty and description
 - Reviews slider with a 1–5 star rating form
 - Booking form in a modal window
@@ -36,7 +36,7 @@ A full-stack website for a private chef. Visitors can browse his recipes, read a
 |---|---|---|
 | Frontend | HTML, CSS, vanilla JavaScript | [Netlify](https://www.netlify.com/) |
 | Backend | Node.js, Express | [Render](https://render.com/) |
-| Database | MySQL (`mysql2`) | [Aiven](https://aiven.io/) |
+| Database | MySQL-compatible (`mysql2`) | [TiDB Cloud Starter](https://www.pingcap.com/tidb-cloud-starter/) |
 
 ## How it works
 
@@ -44,12 +44,12 @@ A full-stack website for a private chef. Visitors can browse his recipes, read a
 flowchart LR
     V[Visitor / Chef] -->|opens the site| N[Netlify<br/>HTML, CSS, JS, images]
     N -->|fetch requests| R[Render<br/>Express API]
-    R -->|SQL queries| A[(Aiven<br/>MySQL)]
+    R -->|SQL queries| A[(TiDB Cloud<br/>MySQL-compatible)]
 ```
 
 - The static website is served by **Netlify**.
 - The website's JavaScript calls the **Express API** on Render for reviews, bookings and recipes.
-- The API reads from and writes to a **MySQL database** on Aiven. The tables are created automatically on startup from [`schema.sql`](schema.sql).
+- The API reads from and writes to a **MySQL-compatible database** on TiDB Cloud Starter (free, AWS Frankfurt). The tables are created automatically on startup from [`schema.sql`](schema.sql).
 - Pushing to `main` on GitHub redeploys both Netlify and Render automatically.
 
 ## Project structure
@@ -57,7 +57,10 @@ flowchart LR
 ```
 ├── index.html      Main website
 ├── style.css       Styles for the website and admin page
-├── script.js       Website logic: tabs, recipes, reviews slider, forms
+├── script.js       Website logic: recipes, reviews slider, forms
+├── journey.css     Styles for the animated journey (Historia) section
+├── journey.js      Journey animations: scroll reveals, parallax, tilt, lightbox
+├── journey/        Photos for the journey section
 ├── admin.html      Admin dashboard page
 ├── admin.js        Admin logic: login, lists, delete, recipe upload
 ├── server.js       Express API
@@ -102,14 +105,14 @@ Admin requests send the password as `Authorization: Bearer <password>`.
    ```
 2. Create a `.env` file in the project folder:
    ```env
+   DB_HOST=gateway01.eu-central-1.prod.aws.tidbcloud.com
+   DB_PORT=4000
+   DB_USER=your-tidb-user
    DB_PASSWORD=your-database-password
+   DB_NAME=test
    ADMIN_PASSWORD=choose-an-admin-password
-   # Optional – defaults point to the production database:
-   # DB_HOST=...
-   # DB_PORT=...
-   # DB_USER=...
-   # DB_NAME=...
    ```
+   Copy the values from TiDB Cloud → your instance → **Connect**. Render needs the same variables under **Environment**.
 3. Start the API:
    ```bash
    npm start

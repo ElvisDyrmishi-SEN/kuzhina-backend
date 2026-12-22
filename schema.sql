@@ -1,5 +1,5 @@
 -- ==========================================================================
--- Kuzhina e Shefit – database schema (MySQL, Aiven)
+-- Kuzhina e Shefit – database schema (MySQL-compatible, TiDB Cloud)
 -- server.js creates these tables automatically on start.
 -- You can also run this file by hand in any MySQL client to recreate them.
 -- ==========================================================================

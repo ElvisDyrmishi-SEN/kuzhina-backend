@@ -16,16 +16,24 @@ app.use(cors());
 app.use("/api/admin/recipes", express.json({ limit: "4mb" }));
 app.use(express.json({ limit: "10kb" }));
 
-// Aiven MySQL Database Connection
+// TiDB Cloud (MySQL-compatible) database connection.
+// All connection details come from environment variables (Render → Environment).
 const db = mysql.createPool({
-  host: process.env.DB_HOST || "mysql-3f563b22-wbu-67fe.e.aivencloud.com",
-  port: Number(process.env.DB_PORT) || 15724,
-  user: process.env.DB_USER || "avnadmin",
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT) || 4000,
+  user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME || "defaultdb",
+  database: process.env.DB_NAME || "test",
+  // TiDB Cloud requires an encrypted connection with a verified certificate
   ssl: {
-    rejectUnauthorized: false,
+    minVersion: "TLSv1.2",
+    rejectUnauthorized: true,
   },
+  connectionLimit: 5,
+  // TiDB closes idle connections, so drop ours before they go stale
+  maxIdle: 2,
+  idleTimeout: 60000,
+  enableKeepAlive: true,
 });
 
 // Create tables from schema.sql
