@@ -1,4 +1,4 @@
-# Kuzhina e Shefit – Private Chef Website
+# Kuzhina e Aleksit – Private Chef Website
 
 A full-stack website for a private chef. Visitors can browse his recipes, read and leave reviews, and send a booking request for their event. The chef manages everything from a password-protected admin dashboard.
 
