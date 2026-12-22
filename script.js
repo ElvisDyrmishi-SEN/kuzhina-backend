@@ -12,9 +12,6 @@ const openModalBtns = document.querySelectorAll(".btn-open-modal");
 const closeModalBtn = document.querySelector(".btn-close-modal");
 const overlay = document.querySelector("#modalOverlay");
 const modal = document.querySelector("#bookModal");
-const tabsContainer = document.querySelector(".tab-buttons");
-const tabs = document.querySelectorAll(".tab-btn");
-const tabsContent = document.querySelectorAll(".tab-content");
 const recipeContainer = document.querySelector(".recipe-thumbnails");
 const recipeFeatured = document.querySelector(".recipe-featured");
 const reviewForm = document.querySelector("#reviewForm");
@@ -131,26 +128,6 @@ document.addEventListener("keydown", function (e) {
 dateInput.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
   .toISOString()
   .split("T")[0];
-
-//TABBED COMPONENT
-tabsContainer.addEventListener("click", function (e) {
-  const clicked = e.target.closest(".tab-btn");
-  //Guard clause
-  if (!clicked) return;
-
-  tabs.forEach((tab) => {
-    tab.classList.remove("tab-btn--active");
-    tab.setAttribute("aria-selected", "false");
-  });
-  tabsContent.forEach((tab) => tab.classList.remove("tab-content--active"));
-
-  clicked.classList.add("tab-btn--active");
-  clicked.setAttribute("aria-selected", "true");
-
-  document
-    .querySelector(`.tab-content--${clicked.dataset.tab}`)
-    ?.classList.add("tab-content--active");
-});
 
 //RECIPE COMPONENT
 recipeContainer.addEventListener("click", function (e) {

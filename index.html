@@ -37,7 +37,9 @@
     />
 
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="journey.css" />
     <script defer src="script.js"></script>
+    <script defer src="journey.js"></script>
 
     <!-- Të dhëna të strukturuara për Google -->
     <script type="application/ld+json">
@@ -116,85 +118,174 @@
         </a>
       </section>
 
-      <!-- HISTORIA & EKSPERIENCA -->
-      <section class="section section-history reveal" id="historia">
+      <!-- HISTORIA: RRUGËTIMI I SHEFIT -->
+      <section class="section journey" id="historia" aria-labelledby="journeyTitle">
+        <div class="journey-glow" aria-hidden="true"></div>
+
         <div class="container">
-          <div class="section-head">
+          <div class="section-head section-head--light journey-head">
             <p class="eyebrow">Rrugëtimi Im Kulinar</p>
-            <h2>Nga kuzhina familjare te tavolina juaj</h2>
+            <h2 id="journeyTitle">Nga enët e para te medaljet</h2>
             <p>
-              Zbuloni si lindi pasioni për kuzhinën dhe hapat e karrierës sime.
+              Historia ime e vërtetë: orë të gjata, prerje në gishta, gara,
+              medalje dhe shumë pasion. Lëvizni poshtë dhe ndiqni rrugëtimin tim.
             </p>
           </div>
 
-          <div class="tabs">
-            <div class="tab-buttons" role="tablist">
-              <button
-                class="tab-btn tab-btn--active"
-                data-tab="1"
-                role="tab"
-                aria-selected="true"
-              >
-                <span class="tab-num">01</span>
-                <span class="tab-label">Nisja &amp; Fillimet</span>
-              </button>
-              <button class="tab-btn" data-tab="2" role="tab" aria-selected="false">
-                <span class="tab-num">02</span>
-                <span class="tab-label">Përvoja në Restorante</span>
-              </button>
-              <button class="tab-btn" data-tab="3" role="tab" aria-selected="false">
-                <span class="tab-num">03</span>
-                <span class="tab-label">Private Chef &amp; Sot</span>
-              </button>
-            </div>
+          <div class="journey-track">
+            <div class="journey-rail" aria-hidden="true"><span></span></div>
 
-            <div class="tab-content tab-content--1 tab-content--active" role="tabpanel">
-              <div class="tab-text">
-                <span class="tab-year">2015</span>
-                <h3>Pasioni i parë në shtëpi</h3>
-                <p>
-                  Gjithçka nisi në kuzhinën e vogël familjare, ku eksperimentoja
-                  me përbërësit lokalë dhe recetat tradicionale. Pasioni për
-                  shijen më shtyu të ndiqja arsimimin profesional kulinar.
+            <!-- 01 FILLIMET -->
+            <article class="j-chapter" data-chapter="1">
+              <div class="j-text">
+                <span class="j-num" aria-hidden="true">01</span>
+                <p class="j-kicker">Kapitulli I · Fillimet</p>
+                <h3 class="j-title">Nisa nga fundi i kuzhinës</h3>
+                <p class="j-body">
+                  Para pjatave të bukura erdhën enët, pastrimi dhe porositë e para. Me flokë të gjatë, duar të lodhura dhe një dëshirë të madhe, mësova gjithçka hap pas hapi, nga brumi i pastës së bërë me dorë te zjarri i skarës.
                 </p>
+                <ul class="j-tags">
+                  <li>Disiplinë</li>
+                  <li>Pasta me dorë</li>
+                  <li>Porositë e para</li>
+                </ul>
               </div>
-              <div class="tab-gallery">
-                <img src="pjataPar.jpg" alt="Pjata e parë e shefit" loading="lazy" />
-                <img src="rizoto.jpg" alt="Gatimet e para në shtëpi" loading="lazy" />
+              <div class="j-collage">
+                <figure class="j-ph" data-speed="0.06"><div class="j-card"><img src="journey/start-cleaning.jpg" alt="Shefi i ri duke pastruar filtrat e kuzhinës" loading="lazy" /></div><figcaption>Ku nisi gjithçka</figcaption></figure>
+                <figure class="j-ph" data-speed="-0.08"><div class="j-card"><img src="journey/start-orders.jpg" alt="Shefi i ri në kuzhinë me fletët e porosive" loading="lazy" /></div><figcaption>Porositë e para</figcaption></figure>
+                <figure class="j-ph" data-speed="0.1"><div class="j-card"><img src="journey/start-grill.jpg" alt="Duke punuar në skarë në kuzhinën e restorantit" loading="lazy" /></div><figcaption>Para zjarrit</figcaption></figure>
+                <figure class="j-ph" data-speed="-0.05"><div class="j-card"><img src="journey/start-pasta.jpg" alt="Pasta e mbushur e bërë me dorë" loading="lazy" /></div><figcaption>Pasta me dorë</figcaption></figure>
               </div>
-            </div>
+            </article>
 
-            <div class="tab-content tab-content--2" role="tabpanel">
-              <div class="tab-text">
-                <span class="tab-year">2018 – 2022</span>
-                <h3>Eksperienca në restorante elite</h3>
-                <p>
-                  Pasi përfundova studimet, punova si Sous Chef dhe më vonë Head
-                  Chef në restorante të njohura. Aty mësova disiplinën, teknikën
-                  e lartë të prezantimit (plating) dhe menaxhimin e shijeve
-                  komplekse.
+            <!-- 02 PUNA QË S'SHIHET -->
+            <article class="j-chapter j-chapter--flip" data-chapter="2">
+              <div class="j-text">
+                <span class="j-num" aria-hidden="true">02</span>
+                <p class="j-kicker">Kapitulli II · Puna që s'shihet</p>
+                <h3 class="j-title">Netët e gjata, prerjet dhe +20 porositë</h3>
+                <p class="j-body">
+                  Kalova turne të gjata para sobës, me tava që s'ndalonin dhe fletë porosish që s'mbaronin. Plagët në gishta janë pjesë e zanatit, dhe secila më mësoi diçka. Për mua pastërtia nuk është zgjedhje: është rregull.
                 </p>
+                <ul class="j-tags">
+                  <li>Turne të gjata</li>
+                  <li>Pastërti</li>
+                  <li>Këmbëngulje</li>
+                </ul>
               </div>
-              <div class="tab-gallery">
-                <img src="kuzhin.jpg" alt="Puna në kuzhinën e restorantit" loading="lazy" />
-                <img src="ekip.jpg" alt="Gatimi me ekipin" loading="lazy" />
+              <div class="j-collage">
+                <figure class="j-ph" data-speed="0.07"><div class="j-card"><img src="journey/work-pans.jpg" alt="Shumë tava njëherësh mbi sobë gjatë shërbimit" loading="lazy" /></div><figcaption>Gjashtë tava, një shef</figcaption></figure>
+                <figure class="j-ph" data-speed="-0.09"><div class="j-card"><img src="journey/work-tickets.jpg" alt="Shefi i lodhur mes qindra fletëve të porosive" loading="lazy" /></div><figcaption>+20 porosi</figcaption></figure>
+                <figure class="j-ph" data-speed="0.05"><div class="j-card"><img src="journey/work-hood.jpg" alt="Duke pastruar aspiratorin e kuzhinës" loading="lazy" /></div><figcaption>Pastërtia mbi të gjitha</figcaption></figure>
+                <figure class="j-ph" data-speed="-0.06"><div class="j-card"><img src="journey/work-finger.jpg" alt="Gisht i plagosur nga puna në kuzhinë" loading="lazy" /></div><figcaption>Plagët e zanatit</figcaption></figure>
+                <figure class="j-ph" data-speed="0.09"><div class="j-card"><img src="journey/work-cut.jpg" alt="Prerje në gisht gjatë shërbimit" loading="lazy" /></div><figcaption>Shërbimi vazhdon</figcaption></figure>
               </div>
-            </div>
+            </article>
 
-            <div class="tab-content tab-content--3" role="tabpanel">
-              <div class="tab-text">
-                <span class="tab-year">2023 – Sot</span>
-                <h3>Drejtimi si Private Chef</h3>
-                <p>
-                  Sot ofroj shërbime ekskluzive si Private Chef për darka
-                  intime, ngjarje familjare dhe evente luksoze, duke sjellë
-                  përvojën e një restoranti me 5 yje direkt në shtëpinë tuaj.
+            <!-- CITAT -->
+            <blockquote class="j-quote">
+              <p>Pas çdo pjate të bukur fshihet <em>shumë punë.</em></p>
+            </blockquote>
+
+            <!-- 03 GARAT -->
+            <article class="j-chapter" data-chapter="3">
+              <div class="j-text">
+                <span class="j-num" aria-hidden="true">03</span>
+                <p class="j-kicker">Kapitulli III · Garat</p>
+                <h3 class="j-title">Nga gara ime e parë te medalja</h3>
+                <p class="j-body">
+                  Me uniformën e bardhë dhe kapelën e shefit, u mata me kuzhinierë të tjerë në gara kulinarie, në Shqipëri dhe jashtë saj. Kohë e kufizuar, presion dhe gjyqtarë që shohin çdo detaj, deri në momentin kur medalja m'u var në qafë.
                 </p>
+                <ul class="j-tags">
+                  <li>Gara kulinarie</li>
+                  <li>Gastro Alb</li>
+                  <li>Medalje</li>
+                </ul>
               </div>
-              <div class="tab-gallery">
-                <img src="event.jpg" alt="Private Chef në një event" loading="lazy" />
-                <img src="speciale.jpg" alt="Pjatë ekskluzive" loading="lazy" />
+              <div class="j-collage">
+                <figure class="j-ph" data-speed="0.06"><div class="j-card"><img src="journey/comp-fab.jpg" alt="Duke gatuar në një garë kulinarie" loading="lazy" /></div><figcaption>Gara e parë</figcaption></figure>
+                <figure class="j-ph" data-speed="-0.08"><div class="j-card"><img src="journey/comp-croatia.jpg" alt="Duke filetuar peshk në një garë ndërkombëtare" loading="lazy" /></div><figcaption>Box 3</figcaption></figure>
+                <figure class="j-ph" data-speed="0.1"><div class="j-card"><img src="journey/comp-gastroalb.jpg" alt="Me kapelën e shefit gjatë garës" loading="lazy" /></div><figcaption>Gastro Alb</figcaption></figure>
+                <figure class="j-ph" data-speed="-0.05"><div class="j-card"><img src="journey/comp-plating.jpg" alt="Duke zbukuruar pjatat e garës" loading="lazy" /></div><figcaption>Detajet e fundit</figcaption></figure>
+                <figure class="j-ph" data-speed="0.08"><div class="j-card"><img src="journey/comp-ceremony.jpg" alt="Duke marrë medaljen në ceremoni" loading="lazy" /></div><figcaption>Ceremonia</figcaption></figure>
+                <figure class="j-ph" data-speed="-0.07"><div class="j-card"><img src="journey/comp-medal.jpg" alt="Duke kafshuar medaljen nga gëzimi" loading="lazy" /></div><figcaption>E fituar me djersë</figcaption></figure>
               </div>
+            </article>
+
+            <!-- 04 ARTI I PJATËS -->
+            <article class="j-chapter j-chapter--flip" data-chapter="4">
+              <div class="j-text">
+                <span class="j-num" aria-hidden="true">04</span>
+                <p class="j-kicker">Kapitulli IV · Arti i pjatës</p>
+                <h3 class="j-title">Kur pjata kthehet në art</h3>
+                <p class="j-body">
+                  Me piskatore në dorë dhe vëmendje te çdo milimetër, mësova ta kthej gatimin në prezantim. Rizoto me karkaleca, mish i gatuar në perfeksion, salca dhe ngjyra të menduara: pjata që tregojnë teknikën, durimin dhe stilin tim.
+                </p>
+                <ul class="j-tags">
+                  <li>Fine dining</li>
+                  <li>Plating</li>
+                  <li>Detaj</li>
+                </ul>
+              </div>
+              <div class="j-collage">
+                <figure class="j-ph" data-speed="0.06"><div class="j-card"><img src="journey/art-portrait.jpg" alt="Portret i shefit me një pjatë në duar" loading="lazy" /></div><figcaption>Unë</figcaption></figure>
+                <figure class="j-ph" data-speed="-0.09"><div class="j-card"><img src="journey/art-plating.jpg" alt="Duke vendosur karkalecat mbi rizoto" loading="lazy" /></div><figcaption>Me piskatore</figcaption></figure>
+                <figure class="j-ph" data-speed="0.08"><div class="j-card"><img src="journey/art-tweezers.jpg" alt="Detaj i fundit mbi pjatë me piskatore" loading="lazy" /></div><figcaption>Detaji i fundit</figcaption></figure>
+                <figure class="j-ph" data-speed="-0.06"><div class="j-card"><img src="journey/art-steak.jpg" alt="Fileto viçi me asparagus dhe verë të kuqe" loading="lazy" /></div><figcaption>Fileto &amp; verë</figcaption></figure>
+                <figure class="j-ph" data-speed="0.1"><div class="j-card"><img src="journey/art-tartare.jpg" alt="Tartar mbi krokante të zeza" loading="lazy" /></div><figcaption>Kontrast</figcaption></figure>
+                <figure class="j-ph" data-speed="-0.07"><div class="j-card"><img src="journey/art-table.jpg" alt="Tavolinë restoranti me pjatat e shefit" loading="lazy" /></div><figcaption>Tavolina gati</figcaption></figure>
+              </div>
+            </article>
+
+            <!-- 05 SOT -->
+            <article class="j-chapter" data-chapter="5">
+              <div class="j-text">
+                <span class="j-num" aria-hidden="true">05</span>
+                <p class="j-kicker">Kapitulli V · Sot</p>
+                <h3 class="j-title">Pjekuri, përbërës dhe pasion</h3>
+                <p class="j-body">
+                  Sot punoj me përbërës të zgjedhur me kujdes, si peshku i maturuar (dry-aged), dhe krijoj pjata me karakterin tim. Gjithë këtë eksperiencë tani e sjell direkt në tryezën tuaj, si Private Chef.
+                </p>
+                <ul class="j-tags">
+                  <li>Dry-aged</li>
+                  <li>Private Chef</li>
+                  <li>Krijimtari</li>
+                </ul>
+                <button class="btn btn-gold btn-open-modal j-cta">Rezervo Shefin</button>
+              </div>
+              <div class="j-collage">
+                <figure class="j-ph" data-speed="0.06"><div class="j-card"><img src="journey/today-dryage.jpg" alt="Shefi duke kontrolluar peshkun në frigoriferin e maturimit" loading="lazy" /></div><figcaption>Maturimi i peshkut</figcaption></figure>
+                <figure class="j-ph" data-speed="-0.08"><div class="j-card"><img src="journey/today-portrait.jpg" alt="Portret i shefit me një pjatë krepash" loading="lazy" /></div><figcaption>Sot</figcaption></figure>
+                <figure class="j-ph" data-speed="0.1"><div class="j-card"><img src="journey/today-aged.jpg" alt="Peshq të maturuar të varur në frigorifer" loading="lazy" /></div><figcaption>Dry-aged</figcaption></figure>
+                <figure class="j-ph" data-speed="-0.05"><div class="j-card"><img src="journey/today-fish.jpg" alt="Skumbri dhe barbun i freskët" loading="lazy" /></div><figcaption>Përbërës të zgjedhur</figcaption></figure>
+                <figure class="j-ph" data-speed="0.08"><div class="j-card"><img src="journey/today-dryage2.jpg" alt="Shefi duke zgjedhur peshkun e maturuar" loading="lazy" /></div><figcaption>Durim</figcaption></figure>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- SHIRITI I PJATAVE -->
+        <div class="j-reel" aria-label="Disa nga pjatat e mia">
+          <p class="j-reel-title">Disa nga pjatat e mia</p>
+          <div class="j-reel-row">
+            <div class="j-reel-strip">
+              <img src="journey/today-ceviche.jpg" alt="Ceviche me havjar dhe vaj borzilok" loading="lazy" />
+              <img src="journey/today-roll.jpg" alt="Peshk i mbështjellë në gjethe me salcë shafrani" loading="lazy" />
+              <img src="journey/today-cabbage.jpg" alt="Lakër kineze me presh të skuqur" loading="lazy" />
+              <img src="journey/today-asparagus.jpg" alt="Asparagus me raviola të gjelbra" loading="lazy" />
+              <img src="journey/today-leek.jpg" alt="Presh në supë të gjelbër" loading="lazy" />
+              <img src="journey/today-figs.jpg" alt="Rizoto me fiq të karamelizuar dhe fistik" loading="lazy" />
+              <img src="journey/art-scampi.jpg" alt="Rizoto me karkaleca" loading="lazy" />
+            </div>
+          </div>
+          <div class="j-reel-row j-reel-row--reverse">
+            <div class="j-reel-strip">
+              <img src="journey/art-bowl.jpg" alt="Pjatë me salcë portokalli në tas mermeri" loading="lazy" />
+              <img src="journey/today-crepe.jpg" alt="Krepa me karamel dhe krem" loading="lazy" />
+              <img src="journey/today-bao.jpg" alt="Bao me perime të freskëta" loading="lazy" />
+              <img src="journey/comp-dish.jpg" alt="Pjatë gare me kërpudha dhe mollë" loading="lazy" />
+              <img src="journey/art-dessert.jpg" alt="Ëmbëlsirë me fruta pylli dhe banane" loading="lazy" />
+              <img src="journey/art-dark.jpg" alt="Shefi duke përgatitur një pjatë në errësirë" loading="lazy" />
             </div>
           </div>
         </div>
