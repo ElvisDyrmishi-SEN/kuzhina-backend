@@ -41,6 +41,13 @@ CREATE TABLE IF NOT EXISTS recipes (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Small flags the server remembers between restarts,
+-- e.g. 'recipes_seeded' so deleted starter recipes never come back.
+CREATE TABLE IF NOT EXISTS settings (
+  name VARCHAR(60) PRIMARY KEY,
+  value VARCHAR(255) NOT NULL
+);
+
 -- --------------------------------------------------------------------------
 -- Useful queries
 -- --------------------------------------------------------------------------

@@ -91,7 +91,13 @@ const setupDatabase = async () => {
     console.log("Table ready:", statement.match(/EXISTS\s+(\w+)/i)?.[1]);
   }
 
-  // Fill the recipes table the first time only
+  // Add the starter recipes only once, ever. An empty table later just means
+  // the chef deleted them, so they must not come back on the next restart.
+  const [seeded] = await db
+    .promise()
+    .query("SELECT value FROM settings WHERE name = 'recipes_seeded'");
+  if (seeded.length > 0) return;
+
   const [[{ count }]] = await db
     .promise()
     .query("SELECT COUNT(*) AS count FROM recipes");
@@ -105,6 +111,10 @@ const setupDatabase = async () => {
       );
     console.log("Starter recipes added");
   }
+
+  await db
+    .promise()
+    .query("INSERT INTO settings (name, value) VALUES ('recipes_seeded', '1')");
 };
 
 setupDatabase().catch((err) => console.error("ERROR SETTING UP DATABASE:", err));

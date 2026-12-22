@@ -151,8 +151,8 @@ recipeContainer.addEventListener("click", function (e) {
 });
 
 // LOAD RECIPES FROM DATABASE
-// The recipes written in index.html show first, then get replaced by the
-// ones the chef manages from the admin page.
+// The chef manages these from the admin page; index.html only shows
+// "Duke ngarkuar recetat…" until they arrive.
 const recipeImageSrc = (r) =>
   r.image_url ? escapeHTML(r.image_url) : `${API_URL}/api/recipes/${r.id}/image`;
 
@@ -200,8 +200,9 @@ const loadRecipes = async function () {
     recipeContainer.innerHTML = list.map(createRecipeThumb).join("");
     recipeFeatured.innerHTML = list.map(createRecipeDetails).join("");
   } catch (error) {
-    // Keep the recipes already on the page
     console.error("Error loading recipes:", error);
+    recipeContainer.innerHTML = "";
+    recipeFeatured.innerHTML = `<p class="reviews-status">Recetat nuk u ngarkuan. Provoni përsëri pas pak.</p>`;
   }
 };
 
