@@ -241,10 +241,25 @@ h3 {
 
 .site-header.is-scrolled {
   --header-h: 68px;
+  box-shadow: 0 1px 0 var(--line-dark);
+}
+
+/* The blur sits on its own layer: backdrop-filter on the header itself
+   would trap the full-screen mobile menu inside the header bar. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: transparent;
+  transition: background 0.4s var(--ease);
+  pointer-events: none;
+}
+
+.site-header.is-scrolled::before {
   background: rgba(14, 15, 18, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 1px 0 var(--line-dark);
 }
 
 .header-inner {
