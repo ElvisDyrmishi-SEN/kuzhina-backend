@@ -2,7 +2,7 @@
 
 A full-stack website for a private chef. Visitors can browse his recipes, read and leave reviews, and send a booking request for their event. The chef manages everything from a password-protected admin dashboard.
 
-**🔗 Live site:** [kuzhinaaleksit.netlify.app](https://kuzhinaaleksit.netlify.app)
+**🔗 Live site:** [mrsogani.com](https://mrsogani.com)
 
 ![Home page](docs/screenshots/home.png)
 
